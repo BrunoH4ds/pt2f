@@ -63,6 +63,7 @@ export default function UsersAdmin() {
   const handleDelete = async (id: string) => {
     await deleteUser(id);
     await loadUsers();
+    closeModal();
   };
 
   // filtros
@@ -93,6 +94,7 @@ export default function UsersAdmin() {
           user={modalData}
           isEditing={isEditing}
           onSave={handleSaveUser}
+          onDelete={handleDelete}
         />
       ) : (
         <>
@@ -161,7 +163,6 @@ export default function UsersAdmin() {
               setVisibleCount={setVisibleCount}
               openModal={openModal}
               allFilteredUsers={filteredUsers}
-              deleteUser={handleDelete}
             />
           </div>
         </>
